@@ -1,0 +1,29 @@
+services:
+  web-clipboard:
+    build: .
+    container_name: simple-web-clipboard
+    restart: unless-stopped
+    ports:
+      - "${WEBCLIP_BIND:-0.0.0.0}:${WEBCLIP_PORT:-8080}:8080"
+    env_file:
+      - .env
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    mem_limit: 96m
+    memswap_limit: 128m
+    volumes:
+      - clipboard_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  clipboard_data:
