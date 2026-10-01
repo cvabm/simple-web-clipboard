@@ -8,7 +8,7 @@ It is a single PHP file, stores one plain-text note, and runs without a database
 - Password-only login with a 30-day signed session
 - PBKDF2-SHA256 password digest; the password is not stored in plaintext
 - Automatic saving and three-second cross-device synchronization
-- Copy all, clear, logout, dark mode, and mobile layout
+- Copy all, clear, change password, logout, dark mode, and mobile layout
 - 512 KiB note limit and atomic writes
 - Small read-only container with dropped Linux capabilities
 
@@ -54,8 +54,10 @@ After editing `.env`, recreate the container:
 docker compose up -d --force-recreate
 ```
 
-Run the setup script again to change the password. It also rotates the session
-secret, so existing browser sessions are logged out. It does not delete the note.
+You can change the password from the clipboard page after logging in. The current
+password is required, and changing it rotates the session secret so other signed-in
+devices are logged out. You can also run the setup script again to reset it. Neither
+method deletes the note.
 
 ## Backup and removal
 
