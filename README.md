@@ -84,3 +84,7 @@ docker compose down -v
 Use HTTPS whenever the service is reachable over the internet. Without HTTPS, the
 login password and clipboard contents are not encrypted in transit. The note itself
 is stored as plain text in the Docker volume, so do not use it as a password manager.
+
+## License
+
+[MIT](LICENSE)
